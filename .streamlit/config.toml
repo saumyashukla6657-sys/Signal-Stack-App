@@ -3,3 +3,13 @@ toolbarMode = "minimal"
 
 [server]
 headless = true
+
+[theme]
+base = "dark"
+primaryColor = "#00E5FF"
+backgroundColor = "#090D16"
+secondaryBackgroundColor = "#111827"
+textColor = "#F3F4F6"
+borderColor = "#1F2937"
+baseRadius = "medium"
+font = "sans serif"

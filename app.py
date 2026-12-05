@@ -6,6 +6,55 @@ import crawler
 import engine
 
 st.set_page_config(page_title="Signal Stack | Intelligence Engine", page_icon="📡", layout="wide")
+
+st.markdown("""
+<style>
+.stApp {
+    background: radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.08), transparent 40%),
+                #090D16;
+}
+[data-testid="stMetric"] {
+    background: rgba(17, 24, 39, 0.75);
+    border: 1px solid rgba(0, 229, 255, 0.22);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+h1 {
+    background: linear-gradient(90deg, #00E5FF 0%, #818CF8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800 !important;
+}
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: #111827;
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid #1F2937;
+}
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: #9CA3AF;
+    font-weight: 600;
+}
+.stTabs [aria-selected="true"] {
+    background: rgba(0, 229, 255, 0.14) !important;
+    color: #00E5FF !important;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+}
+.stButton > button {
+    border-radius: 10px;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(99, 102, 241, 0.15));
+    color: #F9FAFB;
+    font-weight: 600;
+}
+</style>
+""", unsafe_allow_html=True)
+
 db.init_db()
 
 # --- Original Clean Dark UI ---
