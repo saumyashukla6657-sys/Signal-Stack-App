@@ -12,6 +12,7 @@ db.init_db()
 st.markdown("""
 <style>
     .block-container { padding-top: 1.5rem; padding-bottom: 3rem; }
+    [data-testid='stAppDeployButton'], .stDeployButton { display: none !important; }
     .hero-banner {
         background: linear-gradient(125deg, #0f172a 0%, #1e293b 60%, #0f766e 100%);
         padding: 1.5rem 2rem; border-radius: 12px; color: white; margin-bottom: 1.2rem;
