@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+import time
 MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash"]
 
 def _ask_gemini_json(prompt: str, system_instruction: str) -> dict:
@@ -17,8 +18,7 @@ def _ask_gemini_json(prompt: str, system_instruction: str) -> dict:
     for model_id in MODELS:
         for attempt in range(2):
             try:
-                time.sleep(1.2)
-            response = client.models.generate_content(
+                response = client.models.generate_content(
                     model=model_id,
                     contents=prompt,
                     config=types.GenerateContentConfig(
@@ -38,8 +38,7 @@ def _ask_gemini_text(prompt: str, system_instruction: str) -> str:
     for model_id in MODELS:
         for attempt in range(2):
             try:
-                time.sleep(1.2)
-            response = client.models.generate_content(
+                response = client.models.generate_content(
                     model=model_id,
                     contents=prompt,
                     config=types.GenerateContentConfig(
