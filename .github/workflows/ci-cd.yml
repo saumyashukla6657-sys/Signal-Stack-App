@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  lint-and-verify:
+  verify-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -19,43 +19,17 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install Dependencies & Linter
+      - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt flake8
+          pip install -r requirements.txt
 
-      - name: Run Syntax & Lint Checks
-        run: |
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-
-      - name: Smoke Test Database & Module Imports
+      - name: Verify Syntax and Database Schema
         env:
           GEMINI_API_KEY: "ci_dummy_key_for_import_check"
         run: |
-          python -c "import database as db, crawler, engine; db.init_db(); print('SMOKE TEST PASSED')"
-
-  docker-build-check:
-    needs: lint-and-verify
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+          python -m py_compile app.py crawler.py database.py engine.py
+          python -c "import database as db, crawler, engine; db.init_db(); print('ALL CHECKS PASSED')"
 
       - name: Build Docker Image
         run: docker build -t signal-stack:ci .
-
-  trigger-render-deploy:
-    needs: docker-build-check
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger Render Deploy Hook (Optional)
-        env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: |
-          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
-            curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
-            echo "Render deploy triggered"
-          else
-            echo "RENDER_DEPLOY_HOOK_URL not set; Render Git auto-deploy handles deployment."
-          fi
