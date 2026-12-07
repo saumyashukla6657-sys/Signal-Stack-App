@@ -1,15 +1,11 @@
-﻿# Signal Stack — Executive Intelligence Engine
+# Signal Stack - Executive Intelligence Engine
 
-AI-powered strategic intelligence suite built with Streamlit, Google Gemini, SQLite, and APScheduler.
+## Local Setup
+1. git clone https://github.com/saumyashukla6657-sys/Signal-Stack-App.git && cd Signal-Stack-App
+2. python -m venv venv and activate venv
+3. pip install -r requirements.txt
+4. Set GEMINI_API_KEY in .env
+5. streamlit run app.py
 
-## Architecture
-- `app.py`: 8-tab Streamlit Executive Intelligence dashboard and background scheduler.
-- `engine.py`: Gemini API intelligence workflows, adaptive interview, and 6-factor signal ranking.
-- `crawler.py`: Polite web scraper (`robots.txt` aware), file parser (CSV/XLSX/PDF/TXT), and SHA-256 deduplication.
-- `database.py`: SQLAlchemy 2.0 ORM models and local SQLite persistence (`signal_stack.db`).
-
-## Quick Start
-1. Activate venv: `.\venv\Scripts\Activate.ps1`
-2. Install dependencies: `pip install -r requirements.txt`
-3. Add `GEMINI_API_KEY=your_key` inside `.env`
-4. Run app: `streamlit run app.py`
+## Docker
+docker build -t signal-stack . && docker run -p 8501:8501 -e GEMINI_API_KEY=your_key signal-stack

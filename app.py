@@ -9,48 +9,36 @@ st.set_page_config(page_title="Signal Stack | Intelligence Engine", page_icon="ð
 
 st.markdown("""
 <style>
-.stApp {
-    background: radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 35%),
-                radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.08), transparent 40%),
-                #090D16;
+[data-testid="stAppDeployButton"], .stDeployButton, #MainMenu, footer { display: none !important; }
+.block-container { padding-top: 1.3rem; padding-bottom: 2.5rem; max-width: 1400px; }
+section[data-testid="stSidebar"] { background-color: #FFFFFF; border-right: 1px solid #E2E8F0; }
+.hero-banner {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 4px solid #2563EB;
+    padding: 1.25rem 1.6rem; border-radius: 12px; color: #0F172A; margin-bottom: 1.1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
-[data-testid="stMetric"] {
-    background: rgba(17, 24, 39, 0.75);
-    border: 1px solid rgba(0, 229, 255, 0.22);
-    border-radius: 12px;
-    padding: 16px 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+.hero-banner h1 { margin: 0; font-size: 1.55rem; color: #0F172A; font-weight: 800; }
+.hero-banner p { margin: 0.35rem 0 0 0; color: #475569; font-size: 0.9rem; }
+.kpi-card {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 3px solid #2563EB;
+    border-radius: 10px; padding: 1rem; text-align: center;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
-h1 {
-    background: linear-gradient(90deg, #00E5FF 0%, #818CF8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 800 !important;
+.kpi-val { font-size: 1.65rem; font-weight: 800; color: #0F172A; }
+.kpi-lbl { font-size: 0.74rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; }
+.signal-card {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px;
+    padding: 1rem 1.2rem; margin-bottom: 0.8rem; color: #0F172A;
 }
-.stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    background-color: #111827;
-    padding: 6px;
-    border-radius: 12px;
-    border: 1px solid #1F2937;
+.badge {
+    display: inline-block; padding: 0.18rem 0.6rem; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; background: #EFF6FF; color: #1D4ED8; margin-right: 0.4rem;
 }
-.stTabs [data-baseweb="tab"] {
-    border-radius: 8px;
-    padding: 8px 16px;
-    color: #9CA3AF;
-    font-weight: 600;
-}
-.stTabs [aria-selected="true"] {
-    background: rgba(0, 229, 255, 0.14) !important;
-    color: #00E5FF !important;
-    border: 1px solid rgba(0, 229, 255, 0.35);
-}
-.stButton > button {
-    border-radius: 10px;
-    border: 1px solid rgba(0, 229, 255, 0.35);
-    background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(99, 102, 241, 0.15));
-    color: #F9FAFB;
-    font-weight: 600;
+.badge-opp { background: #DCFCE7; color: #15803D; }
+.badge-threat { background: #FEE2E2; color: #B91C1C; }
+div[role="radiogroup"] {
+    flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important;
+    background: #FFFFFF; padding: 8px; border-radius: 10px; border: 1px solid #E2E8F0;
 }
 </style>
 """, unsafe_allow_html=True)
