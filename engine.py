@@ -4,7 +4,10 @@ import time
 import re
 from dotenv import load_dotenv
 from google import genai
-from ddgs import DDGS
+try:
+    from ddgs import DDGS
+except ImportError:
+    from duckduckgo_search import DDGS
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
