@@ -1,56 +1,57 @@
 import os
 import json
 import time
-from urllib.parse import quote_plus
-import feedparser
-from duckduckgo_search import DDGS
-from google import genai
-from google.genai import types
+import re
 from dotenv import load_dotenv
+from google import genai
+from ddgs import DDGS
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-import time
-MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash"]
+MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview"]
 
-def _ask_gemini_json(prompt: str, system_instruction: str) -> dict:
+def _ask_gemini_json(prompt: str, system_instruction: str = "") -> dict:
     last_err = None
-    for model_id in MODELS:
-        for attempt in range(2):
+    for attempt in range(3):
+        for model_id in MODELS:
             try:
+                time.sleep(1.5)
+                cfg = {"response_mime_type": "application/json"}
+                if system_instruction:
+                    cfg["system_instruction"] = system_instruction
                 response = client.models.generate_content(
                     model=model_id,
                     contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_instruction,
-                        response_mime_type="application/json",
-                        temperature=0.2,
-                    ),
+                    config=cfg,
                 )
-                return json.loads(response.text)
-            except Exception as e:
-                last_err = e
-                time.sleep(1.5)
+                raw = (response.text or "{}").strip()
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE | re.DOTALL).strip()
+                return json.loads(raw)
+            except Exception as err:
+                last_err = err
+                if "429" in str(err) or "RESOURCE_EXHAUSTED" in str(err):
+                    time.sleep(15)
     raise last_err
 
-def _ask_gemini_text(prompt: str, system_instruction: str) -> str:
+def _ask_gemini_text(prompt: str, system_instruction: str = "") -> str:
     last_err = None
-    for model_id in MODELS:
-        for attempt in range(2):
+    for attempt in range(3):
+        for model_id in MODELS:
             try:
+                time.sleep(1.5)
+                cfg = {"system_instruction": system_instruction} if system_instruction else None
                 response = client.models.generate_content(
                     model=model_id,
                     contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_instruction,
-                        temperature=0.3,
-                    ),
+                    config=cfg,
                 )
-                return response.text
-            except Exception as e:
-                last_err = e
-                time.sleep(1.5)
+                return (response.text or "").strip()
+            except Exception as err:
+                last_err = err
+                if "429" in str(err) or "RESOURCE_EXHAUSTED" in str(err):
+                    time.sleep(15)
     raise last_err
+
 def research_company(name: str, website: str, scraped_text: str) -> dict:
     web_snippets = []
     try:
