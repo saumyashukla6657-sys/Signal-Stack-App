@@ -1,6 +1,14 @@
 import os
 import json
 import time
+from urllib.parse import quote_plus
+import feedparser
+from dotenv import load_dotenv
+from urllib.parse import quote_plus, urlparse
+from datetime import datetime, timezone
+import os
+import json
+import time
 import re
 from dotenv import load_dotenv
 from google import genai
